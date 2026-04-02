@@ -40,6 +40,11 @@ function HotelCardItem({ hotel }) {
             <h2 className='text-xs text-gray-500'>📍{address}</h2>
             <h2 className='text-sm'>💰{price}</h2>
             <h2 className='text-sm'>⭐{hotel?.rating || '—'}</h2>
+            <button
+              onClick={(e)=>{e.preventDefault();e.stopPropagation();window.open('https://www.booking.com/searchresults.html?'+new URLSearchParams({ss:(name+(address?(', '+((address.split(',').slice(-1)[0]||'').trim())):'')),checkin_year:((hotel?.check_in||'').split('-')[0]||''),checkin_month:((hotel?.check_in||'').split('-')[1]||''),checkin_monthday:((hotel?.check_in||'').split('-')[2]||''),checkout_year:((hotel?.check_out||'').split('-')[0]||''),checkout_month:((hotel?.check_out||'').split('-')[1]||''),checkout_monthday:((hotel?.check_out||'').split('-')[2]||'')}).toString(),'_blank');}}
+              className='mt-2 px-3 py-2 bg-blue-600 text-white rounded-md text-sm hover:bg-blue-700'>
+              Search on Booking.com
+            </button>
           </div>
         </div>
       </Link>

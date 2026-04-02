@@ -50,4 +50,36 @@ export const SelectBudgetOptions = [
     }
 ]
 
-export const AI_PROMPT = 'Generate Travel Plan for Location : {location}, for {totalDays} Days for {traveler} with a {budget} budget ,Give me a Hotels options list with Hotel Name, Hotel address, Price, hotel image url, geo coordinates, rating, descriptions and suggest itinerary with place Name, Place Details, Place Image Url, Geo Coordinates, ticket Pricing, rating, Time travel each of the location for {totalDays} days with each day plan with best time to visit in JSON format'
+export const AI_PROMPT = `Generate a travel plan for {location} for {totalDays} days for {traveler} with a {budget} budget.
+
+CRITICAL: Return ONLY valid JSON. No markdown, no code fences, no extra text.
+
+Required JSON structure:
+{
+  "hotel_options": [
+    {
+      "name": "Hotel Name",
+      "address": "Full Address",
+      "price": "Price range or per night",
+      "rating": 4.5,
+      "description": "Brief description (max 100 chars)",
+      "check_in": "YYYY-MM-DD",
+      "check_out": "YYYY-MM-DD"
+    }
+  ],
+  "itinerary": [
+    {
+      "day": "Day 1",
+      "plan": [
+        {
+          "place": "Place Name",
+          "details": "Brief details (max 150 chars)",
+          "ticket_pricing": "Price or Free",
+          "time": "Best time or duration"
+        }
+      ]
+    }
+  ]
+}
+
+Keep descriptions concise. Generate {totalDays} days of itinerary. Include 3-4 hotel options. Each day should have 3-4 places. Return valid JSON only.`

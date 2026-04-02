@@ -46,7 +46,9 @@ function Header() {
 
   return (
     <div className='shadow-sm flex justify-between items-center px-6'>
-      <img src="/logo.svg" alt="Logo" />
+      <a href="/">
+        <img src="/logo.svg" alt="Logo" />
+      </a>
       <div>
         {user ?
           <div className='flex items-center gap-3'>
@@ -58,10 +60,36 @@ function Header() {
             </a>
             <Popover>
               <PopoverTrigger>             
-                <img src={user?.picture} alt="" className='h-[35px] w-[35px] rounded-full' />
+                <div className="h-[35px] w-[35px] rounded-full bg-gray-200 flex items-center justify-center">
+                  {user?.picture ? (
+                    <img src={user.picture} alt="Profile" className='h-[35px] w-[35px] rounded-full object-cover' 
+                         onError={(e) => { e.target.style.display='none'; e.target.nextSibling.style.display='flex'; }} />
+                  ) : null}
+                  <div className="h-[35px] w-[35px] rounded-full bg-blue-500 flex items-center justify-center text-white font-semibold text-sm" 
+                       style={user?.picture ? {display: 'none'} : {display: 'flex'}}>
+                    {user?.name?.charAt(0)?.toUpperCase() || user?.given_name?.charAt(0)?.toUpperCase() || user?.email?.charAt(0)?.toUpperCase() || 'U'}
+                  </div>
+                </div>
               </PopoverTrigger>
               <PopoverContent>
-                <h2 className='cursor-pointer' onClick={()=>{
+                <div className="flex items-center gap-3 p-2">
+                  <div className="h-[40px] w-[40px] rounded-full bg-gray-200 flex items-center justify-center">
+                    {user?.picture ? (
+                      <img src={user.picture} alt="Profile" className='h-[40px] w-[40px] rounded-full object-cover' 
+                           onError={(e) => { e.target.style.display='none'; e.target.nextSibling.style.display='flex'; }} />
+                    ) : null}
+                    <div className="h-[40px] w-[40px] rounded-full bg-blue-500 flex items-center justify-center text-white font-semibold text-lg" 
+                         style={user?.picture ? {display: 'none'} : {display: 'flex'}}>
+                      {user?.name?.charAt(0)?.toUpperCase() || user?.given_name?.charAt(0)?.toUpperCase() || 'U'}
+                    </div>
+                  </div>
+                  <div>
+                    <h2 className="font-semibold">{user?.name || user?.given_name || 'User'}</h2>
+                    <p className="text-sm text-gray-500">{user?.email || 'No email'}</p>
+                  </div>
+                </div>
+                <hr className="my-2" />
+                <h2 className='cursor-pointer p-2 hover:bg-gray-100 rounded' onClick={()=>{
                   googleLogout();
                   localStorage.clear();
                   window.location.reload();
